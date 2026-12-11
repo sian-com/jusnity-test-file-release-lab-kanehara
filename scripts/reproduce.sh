@@ -24,8 +24,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-http_code() { # $1=path, 本文は $TMP_DIR/body に保存
-  curl -s -o "$TMP_DIR/body" -w '%{http_code}' -m 5 "$@" || echo "000"
+http_code() { # 本文は $TMP_DIR/body に保存。接続できなければ 000
+  local c
+  c="$(curl -s -o "$TMP_DIR/body" -w '%{http_code}' -m 5 "$@" 2>/dev/null)" || true
+  printf '%s' "${c:-000}"
 }
 
 echo "=== [0] Waiting for ${LAB_ID} on ${BASE_URL}/ready ==="
