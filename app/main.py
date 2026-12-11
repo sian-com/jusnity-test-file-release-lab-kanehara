@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 SERVICE = "jusnity-study-portal-lab"
-VARIANT = "vulnerable-main"
+VARIANT = "hardened-solution"
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 MEMBERS = json.loads((BASE_DIR / "seed_members.json").read_text(encoding="utf-8"))["members"]
 QUESTIONS = [
@@ -60,14 +60,9 @@ def me(req, query):
     return 200, {"member_no": m["member_no"], "nickname": m["nickname"], "email": m["email"]}
 
 
-# テスト環境で動作確認に使った補助モジュールがあれば読み込む。
-# （教材用の脆弱性：ファイルがイメージに入っていれば、本番でもそのまま有効になる）
-try:
-    import test_hooks  # noqa: E402
-except ImportError:
-    test_hooks = None
-if test_hooks is not None:
-    test_hooks.register(route, MEMBERS)
+# 修正（アプリ層）：テスト用の補助モジュールを「あれば読み込む」処理をやめた。
+# 本番のルートは上の3つだけで、ファイルの有無で機能が増えることはない。
+# あわせて Dockerfile と .dockerignore で、イメージに入れるファイルを main.py と seed_members.json に絞った。
 
 
 class Handler(BaseHTTPRequestHandler):

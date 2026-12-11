@@ -1,0 +1,5 @@
+# 本番へ出してよいファイルの許可リスト（portal_src/public/ からの相対パス）。
+# ここに無いファイルが公開用ディレクトリにあれば、リリースは止まり本番へ何も出さない。
+index.html
+assets/app.js
+assets/style.css
