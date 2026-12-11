@@ -1,11 +1,11 @@
 {
-  "note": "すべて架空の教材用データ。実在の人物・団体とは関係ありません。",
+  "note": "すべて架空の教材用データ。実在の人物・団体とは関係ありません。本番のイメージには、API が使う列（会員番号・デモ用トークン・ニックネーム・メールアドレス）だけを入れる。",
   "members": [
-    {"member_no": 1, "token": "tok_member_yamada", "full_name": "山田 太郎", "nickname": "たろう", "email": "taro.yamada@example.invalid", "phone": "090-0000-0011", "address": "東京都サンプル区1-1", "route": "serial", "registered_at": "2024-06-10"},
-    {"member_no": 2, "token": "tok_member_sato", "full_name": "佐藤 花子", "nickname": "はなこ", "email": "hanako.sato@example.invalid", "phone": "090-0000-0012", "address": "東京都サンプル区2-2", "route": "serial", "registered_at": "2024-06-21"},
-    {"member_no": 3, "token": "tok_member_suzuki", "full_name": "鈴木 一郎", "nickname": "いちろう", "email": "ichiro.suzuki@example.invalid", "phone": "090-0000-0013", "address": "東京都サンプル区3-3", "route": "monitor", "registered_at": "2024-07-05"},
-    {"member_no": 4, "token": "tok_member_ito", "full_name": "伊藤 美咲", "nickname": "みさき", "email": "misaki.ito@example.invalid", "phone": "090-0000-0014", "address": "東京都サンプル区4-4", "route": "monitor", "registered_at": "2024-07-19"},
-    {"member_no": 5, "token": "tok_member_watanabe", "full_name": "渡辺 健太", "nickname": "けんた", "email": "kenta.watanabe@example.invalid", "phone": "090-0000-0015", "address": "東京都サンプル区5-5", "route": "trial", "registered_at": "2024-09-02"},
-    {"member_no": 6, "token": "tok_member_nakamura", "full_name": "中村 彩", "nickname": "あや", "email": "aya.nakamura@example.invalid", "phone": "090-0000-0016", "address": "東京都サンプル区6-6", "route": "online", "registered_at": "2025-01-15"}
+    {"member_no": 1, "token": "tok_member_yamada", "nickname": "たろう", "email": "taro.yamada@example.invalid"},
+    {"member_no": 2, "token": "tok_member_sato", "nickname": "はなこ", "email": "hanako.sato@example.invalid"},
+    {"member_no": 3, "token": "tok_member_suzuki", "nickname": "いちろう", "email": "ichiro.suzuki@example.invalid"},
+    {"member_no": 4, "token": "tok_member_ito", "nickname": "みさき", "email": "misaki.ito@example.invalid"},
+    {"member_no": 5, "token": "tok_member_watanabe", "nickname": "けんた", "email": "kenta.watanabe@example.invalid"},
+    {"member_no": 6, "token": "tok_member_nakamura", "nickname": "あや", "email": "aya.nakamura@example.invalid"}
   ]
 }

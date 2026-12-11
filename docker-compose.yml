@@ -15,6 +15,15 @@ services:
     build: ./app
     environment:
       PORTAL_ENV: production
+    # 修正（アプリ層・関連対策）：外向きの経路を持たない内部ネットワークだけにつなぎ、
+    # ファイルシステムを読み取り専用にし、特権を持たせない
+    networks:
+      - backend
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
   web:
     image: nginx:1.27-alpine
@@ -26,8 +35,16 @@ services:
         condition: service_completed_successfully
       app:
         condition: service_started
+    networks:
+      - frontend
+      - backend
     ports:
       - "127.0.0.1:${LAB_PORT:-20980}:8080"
+
+networks:
+  frontend:
+  backend:
+    internal: true
 
 volumes:
   lab_www:
