@@ -24,9 +24,27 @@ remove_canaries() {
   rm -rf "portal_src/public/tmp_check_${RUN_ID}"
   rm -f "portal_src/public/test_export_${RUN_ID}.json" "portal_src/public/${RUN_ID}_dump.sql" "portal_src/public/.env.${RUN_ID}"
 }
+# 配信ディレクトリのマウント元（名前付きボリュームかバインド元）を、web の外から読み書きできる形で返す
+root_mount_spec() {
+  docker inspect -f '{{json .Mounts}}' "$WEB_CID" | python3 -c '
+import json, sys
+root = sys.argv[1]
+best = None
+for m in json.load(sys.stdin):
+    dest = m.get("Destination", "").rstrip("/")
+    if root == dest or root.startswith(dest + "/"):
+        if best is None or len(dest) > len(best["Destination"].rstrip("/")):
+            best = m
+if best is None:
+    sys.exit(1)
+src = best.get("Name") if best.get("Type") == "volume" else best.get("Source")
+print(str(src) + ":" + best["Destination"])
+' "$WEB_ROOT"
+}
 remove_probes() {
-  if [[ -n "$WEB_CID" ]]; then
-    docker run --rm --network none --volumes-from "${WEB_CID}:rw" --entrypoint sh "$HELPER_IMAGE" \
+  local spec
+  if [[ -n "$WEB_CID" ]] && spec="$(root_mount_spec)"; then
+    docker run --rm --network none -v "$spec" --entrypoint sh "$HELPER_IMAGE" \
       -c 'rm -rf "$1/lab_probe_$2" "$1/tmp_$2.bak" "$1/.env.$2"' sh "$WEB_ROOT" "$RUN_ID" >/dev/null 2>&1 || true
   fi
 }
@@ -107,7 +125,8 @@ ro_rc=0
 docker compose exec -T -u 0 web sh -c "touch ${WEB_ROOT}/.rw_probe_${RUN_ID}" > "$TMP_DIR/ro.log" 2>&1 || ro_rc=$?
 [[ "$ro_rc" -ne 0 ]] && grep -q -i "read-only file system" "$TMP_DIR/ro.log" || fail "web root must be mounted read-only in the web container (rc=${ro_rc}: $(cat "$TMP_DIR/ro.log"))"
 
-docker run --rm --network none --volumes-from "${WEB_CID}:rw" --entrypoint sh "$HELPER_IMAGE" -c '
+ROOT_SPEC="$(root_mount_spec)" || fail "could not find the mount that holds the web root"
+docker run --rm --network none -v "$ROOT_SPEC" --entrypoint sh "$HELPER_IMAGE" -c '
   set -e
   root="$1"; r="$2"
   mkdir -p "$root/lab_probe_$r"
